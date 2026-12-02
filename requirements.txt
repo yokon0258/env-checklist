@@ -1,0 +1,4 @@
+# torch 1.13 实测通过；若使用 numpy 2.x，请把 torch 升到 2.4 以上
+torch>=1.13
+numpy>=1.23,<2
+Pillow>=9.0
