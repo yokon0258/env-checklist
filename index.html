@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>遥感与深度学习环境配置清单 · 2026 实测版</title>
+<meta name="description" content="变化检测、遥感批处理该买什么样的云主机？三档配置、按量与包月成本计算器、下单避坑清单，全部来自可复现的实测流程。">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#16202b;--sub:#5b6b7b;--line:#e3e8ee;--accent:#0f766e;--accent-soft:#e6f4f1;--warn:#b45309;--warn-soft:#fdf3e3;--radius:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{font-weight:600;letter-spacing:.3px}
+.brand span{color:var(--accent)}
+.tag{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:20px;padding:2px 10px}
+.hero{padding:46px 0 26px}
+h1{font-size:29px;line-height:1.4;margin:0 0 12px;font-weight:600}
+.hero p{color:var(--sub);margin:0;max-width:720px}
+h2{font-size:19px;margin:38px 0 6px;font-weight:600}
+.desc{color:var(--sub);font-size:13.5px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h3{margin:0 0 4px;font-size:16px;font-weight:600}
+.card .who{color:var(--sub);font-size:13px;margin-bottom:12px}
+.price{font-size:25px;font-weight:600;color:var(--accent)}
+.price small{font-size:13px;color:var(--sub);font-weight:400}
+.spec{list-style:none;padding:0;margin:12px 0;font-size:13.5px;color:var(--sub)}
+.spec li{padding:5px 0;border-top:1px dashed var(--line)}
+.spec b{color:var(--ink);font-weight:500}
+.btn{display:inline-block;width:100%;text-align:center;background:var(--accent);color:#fff;text-decoration:none;padding:10px 0;border-radius:9px;font-size:14px;margin-top:6px}
+.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.note{background:var(--warn-soft);border:1px solid #f0dfc0;border-radius:var(--radius);padding:14px 18px;font-size:13.5px;color:#7c4a12;margin-top:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+label{font-size:13px;color:var(--sub);display:block;margin-bottom:5px}
+select,input[type=number]{padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff;color:var(--ink);min-width:150px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:16px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--sub);font-weight:500}
+.best{color:var(--accent);font-weight:600}
+.verdict{margin-top:14px;background:var(--accent-soft);border-radius:10px;padding:12px 16px;font-size:14px}
+ol.steps{padding-left:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 18px 44px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:27px;height:27px;border-radius:50%;background:var(--accent);color:#fff;text-align:center;line-height:27px;font-size:13px}
+ol.steps b{display:block;font-weight:600}
+ol.steps p{margin:3px 0 0;color:var(--sub);font-size:13.5px}
+details{border-bottom:1px solid var(--line);padding:12px 2px}
+summary{cursor:pointer;font-weight:500;font-size:14.5px}
+details p{color:var(--sub);font-size:13.5px;margin:8px 0 0}
+footer{padding:34px 0 46px;color:var(--sub);font-size:12.5px;line-height:1.9}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:12.5px}
+a{color:var(--accent)}
+@media(max-width:640px){h1{font-size:23px}th,td{font-size:12.5px;padding:8px 4px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">环境配置<span>清单</span></div><div class="tag">2026-12 更新</div></div></header>
+<div class="wrap">
+
+<section class="hero">
+<h1>跑变化检测和遥感批处理，<br>到底该买哪一档云主机</h1>
+<p>这份清单只回答三件事：你的任务需要多大显存、按量和包月哪个更省、下单时哪几个选项会悄悄多收钱。所有配置都对应文末可下载的训练脚本，复制即可复现。</p>
+</section>
+
+<h2>三档配置，按任务选</h2>
+<p class="desc">价格为 2026 年 11–12 月公开活动价与按量刊例价，不同地域、不同账号会有浮动，下单前以购买页实时报价为准。</p>
+<div class="grid">
+  <div class="card">
+    <h3>A · 入门与环境自检</h3>
+    <div class="who">适合：学 Linux、配环境、跑 GDAL 小脚本、验证代码能跑通</div>
+    <div class="price">38–99 <small>元/年（无 GPU）</small></div>
+    <ul class="spec">
+      <li>规格：<b>2 核 2G ~ 2 核 4G</b>，40–70G 系统盘</li>
+      <li>能做什么：跑通 <code>train.py --synthetic</code> 自检、数据裁切、坐标转换</li>
+      <li>不能做什么：<b>正式训练别指望它</b>，CPU 训 50 轮以天计</li>
+      <li>阿里云小站：新人抢购轻量 2 核 2G（200M 峰值带宽）+ <b>8.5 折券</b>，120+ 款产品可用</li>
+      <li>腾讯云：入门 68 元/年起，轻量 2 核 2G4M <b>买 1 年送 3 个月</b>，可叠代金券</li>
+    </ul>
+    <a class="btn" data-vendor="aliyun" href="#" target="_blank" rel="nofollow sponsored">阿里云小站 · 先领 8.5 折券</a>
+    <a class="btn ghost" data-vendor="tencent" href="#" target="_blank" rel="nofollow sponsored">腾讯云 · 买 1 年送 3 个月</a>
+  </div>
+  <div class="card">
+    <h3>B · 单卡训练主力（推荐）</h3>
+    <div class="who">适合：LEVIR-CD 级变化检测、256 裁块训练、硕士课题与项目验证</div>
+    <div class="price">3.55 <small>元/小时起（T4 · 16GB 显存）</small></div>
+    <ul class="spec">
+      <li>阿里云 gn6i：<b>4 核 15G + T4</b>，按量约 3.55 元/时，包月活动价约 1681 元</li>
+      <li>腾讯云 GN7：<b>8 核 32G + T4</b>，按量约 5.21 元/时，包月活动价约 502 元</li>
+      <li>抢占式可低至 <b>1.42 元/时</b>，但随时可能被回收</li>
+      <li>腾讯云特惠页<b>自带 GPU 专区</b>（GN7 等），7 天尝鲜低至 3.5 折</li>
+      <li>本文代码在 16GB 显存下 batch=8、crop=256 可稳定运行</li>
+    </ul>
+    <a class="btn" data-vendor="tencent" href="#" target="_blank" rel="nofollow sponsored">腾讯云 GPU 专区 · 直接可选</a>
+    <a class="btn ghost" data-vendor="aliyun" href="#" target="_blank" rel="nofollow sponsored">阿里云小站 · 进站搜「GPU 云服务器」</a>
+  </div>
+  <div class="card">
+    <h3>C · 高显存与多卡</h3>
+    <div class="who">适合：Swin/ViT 骨干、1024 原图直训、AIGC 与 7B 以上模型微调</div>
+    <div class="price">9.53 <small>元/小时起（A10 · 24GB 显存）</small></div>
+    <ul class="spec">
+      <li>阿里云 gn7i：<b>8 核 32G + A10</b>，按量约 9.53–10.18 元/时，包月活动约 3204 元</li>
+      <li>腾讯云 PNV4：<b>28 核 116G + A10</b>，包月活动约 1028 元</li>
+      <li>48GB 以上（L20）月租 6000+，<b>个人课题通常用不到</b></li>
+      <li>先用 B 档跑通再升级，避免为闲置算力付费</li>
+    </ul>
+    <a class="btn ghost" data-vendor="tencent" href="#" target="_blank" rel="nofollow sponsored">腾讯云 GPU 专区 · GN10Xp 等</a>
+    <a class="btn ghost" data-vendor="aliyun" href="#" target="_blank" rel="nofollow sponsored">阿里云小站 · 进站搜「gn7i」</a>
+  </div>
+</div>
+
+<div class="note"><b>先读完这条再付款：</b>两家平台的返佣与新客价都只认「从未购买过收费云产品的账号」。如果你打算按这份清单配置，请<b>先点上方入口注册/登录，再去下单</b>；自己先搜到官网买了，优惠和关联都不会追溯。同一身份证下的第二个账号不算新客，不要为此开小号。</div>
+
+<h2>按量还是包月？自己算一次</h2>
+<p class="desc">输入你每月真正开机训练的小时数（不是开机挂着的时间）。临界点附近差别很小，超过 200 小时基本就是包月划算。</p>
+<div class="panel">
+  <div class="row">
+    <div><label>卡型</label><select id="gpu">
+      <option value="t4ali">阿里云 T4（gn6i）</option>
+      <option value="t4tx">腾讯云 T4（GN7）</option>
+      <option value="a10ali">阿里云 A10（gn7i）</option>
+      <option value="a10tx">腾讯云 A10（PNV4）</option>
+    </select></div>
+    <div><label>每月实际训练小时数</label><input id="hours" type="number" value="60" min="1" max="744"></div>
+    <div><label>预计使用月数</label><input id="months" type="number" value="3" min="1" max="36"></div>
+  </div>
+  <table>
+    <thead><tr><th>计费方式</th><th>单价</th><th>每月花费</th><th>全程花费</th></tr></thead>
+    <tbody id="calcBody"></tbody>
+  </table>
+  <div class="verdict" id="verdict"></div>
+</div>
+
+<h2>下单四步，顺序别反</h2>
+<ol class="steps">
+  <li><b>先点本页入口，再注册或登录</b><p>两家都是账号级关联：点链接注册/登录即建立关联，腾讯云关联期 30 天，阿里云在保护期内的首购、升级、续费都可计入。先自己搜到官网下单，优惠和关联都不会追溯。注册用本人真实信息，后面开发票、报销都要用。</p></li>
+  <li><b>先领券，再开按量实例做 1 小时自检</b><p>阿里云小站领 8.5 折券；腾讯云页面领代金券包（个人档 50 元满 200 可用起，共 1675 元），GPU 还可选「7 天尝鲜 3.5 折」降低试错成本。实例选「按量付费」+ GPU 优化镜像（预装驱动），跑通文末的 <code>--synthetic</code> 自检，确认 CUDA、PyTorch、显存都正常，再谈长期。</p></li>
+  <li><b>确认镜像与驱动匹配后再转包月</b><p>AI 训练选 Tesla 驱动，不要选 GRID 渲染驱动；PyTorch 与 NumPy 版本不配套会报 <code>Numpy is not available</code>，解法见 FAQ。</p></li>
+  <li><b>设好自动释放，再离开电脑</b><p>按量实例不用时必须<b>释放/销毁</b>，仅关机在腾讯云仍持续计费。训练脚本已默认保存 last.pt，被回收也能续跑。</p></li>
+</ol>
+
+<h2>六个会多收钱的坑</h2>
+<div class="panel">
+  <table>
+    <thead><tr><th>坑</th><th>后果</th><th>正确做法</th></tr></thead>
+    <tbody>
+      <tr><td>按量实例只关机不释放</td><td>腾讯云按量关机仍计费，一觉醒来继续扣</td><td>设置自动释放时间，用完即销毁</td></tr>
+      <tr><td>抢占式实例没存 checkpoint</td><td>实例被回收，几天训练归零</td><td>每轮存 last.pt，启动时 --resume</td></tr>
+      <tr><td>只算 GPU 价格</td><td>ESSD 云盘、公网带宽、快照另计</td><td>预算按实例价 ×1.15 估算</td></tr>
+      <tr><td>盲目包年</td><td>机器闲置也在付费</td><td>月训练 &lt;200 小时一律按量</td></tr>
+      <tr><td>用老账号下单</td><td>没有新客价，也无返佣</td><td>确认账号无历史付费记录</td></tr>
+      <tr><td>学生机当长期生产机</td><td>首年 38 元，次年续费数百元</td><td>只用于学习，正式任务用按量 GPU</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>常见问题</h2>
+<details><summary>学生身份有额外优惠吗</summary><p>有。阿里云有面向高校的「云工开物」计划，腾讯云有校园协议价，部分 GPU 规格可再打折。但注意学生优惠常与首购优惠互斥，下单前把两个入口的价格各看一次，取低的那个。</p></details>
+<details><summary>训练时报 Numpy is not available 怎么办</summary><p>这是 NumPy 2.x 与旧版 PyTorch 的兼容问题，不是代码错误。两条路任选：NumPy 降到 1.26（<code>pip install "numpy&lt;2"</code>），或把 PyTorch 升到 2.4 以上。本文代码已在 torch 1.13 + numpy 1.26 下实测通过。</p></details>
+<details><summary>16GB 显存不够，报 CUDA out of memory</summary><p>按顺序降：batch-size 减半 → crop 从 256 降到 192 → --base 从 32 降到 16 → 确认已加 --amp。四项都做完仍不够，才需要考虑 A10。</p></details>
+<details><summary>LEVIR-CD 数据怎么传上去</summary><p>数据集压缩后约 1GB 量级，直接 scp 或 rsync 即可；如果是几十 GB 的原始影像，先传对象存储再内网下载到实例，比走公网快且便宜。记得训练完把数据盘里的中间结果清掉。</p></details>
+<details><summary>抢占式实例值得用吗</summary><p>值得，但前提是任务能断点续跑。价格可低至按量的 4 折，代价是随时被回收。调参和正式跑指标建议用按量，大批量预实验用抢占式。</p></details>
+<details><summary>能开发票报销吗</summary><p>可以，个人实名账号也能在控制台申请发票。需要单位抬头的，下单前先在「发票信息管理」里填好，避免事后改抬头麻烦。</p></details>
+
+<h2>配套代码</h2>
+<p class="desc">Siamese UNet 变化检测训练脚本，零 mmseg 依赖，含合成数据自检、混合精度、断点续跑与成本自动核算。</p>
+<div class="panel">
+<pre style="margin:0;white-space:pre-wrap;font-size:13px;line-height:1.9"><code># 1 分钟自检（不需要任何数据）
+python train.py --synthetic --epochs 1 --crop 64 --batch-size 4 --base 8
+
+# LEVIR-CD 正式训练
+python train.py --data-root /data/LEVIR-CD --epochs 50 --crop 256 \
+    --batch-size 8 --base 32 --amp --workers 4 --price-per-hour 3.55
+
+# 实例被回收后接着训
+python train.py --data-root /data/LEVIR-CD --resume runs/exp1/last.pt</code></pre>
+</div>
+
+<footer>
+<p><b>关于本站链接：</b>文中的购买入口为推广链接，你通过这些入口注册并购买，作者会获得平台返佣，你的实际支付价格不受影响。只推荐自己跑通过的规格，不推荐用不到的高配。</p>
+<p><b>价格与规则免责：</b>页面价格为 2026 年 11–12 月公开信息整理，不同地域、活动、账号差异较大，一律以购买页实时报价与平台当期规则为准。训练耗时因数据量、模型与实例负载而异，请先用按量实例实测再决定包月。</p>
+<p>环境配置清单 · 持续更新 · 问题请在文章评论区提出</p>
+</footer>
+</div>
+
+<script>
+/* ============ 推广链接（2026-12-02 已配置） ============
+   两家都是「账号级关联」：读者点链接注册/登录即建立关联，
+   关联期内购买返佣产品即可，不需要为每个产品单独做链接。
+   aliyun  = 云小站（8.5 折券 + 新人抢购轻量，GPU 需进站搜索）
+   tencent = 云产品特惠专区（含 GPU 服务器专区、买 1 年送 3 个月、代金券包）
+   如需区分流量来源，可在腾讯云后台按推广位另建带标记的链接。 */
+const LINKS = {
+  aliyun:  "https://www.aliyun.com/minisite/goods?userCode=1dfibgaw",
+  tencent: "https://curl.qcloud.com/XKBGxJJI"
+};
+document.querySelectorAll("[data-vendor]").forEach(a => {
+  a.href = LINKS[a.dataset.vendor];
+});
+
+/* ============ 价格配置区（行情变动时改这里，单位：元） ============ */
+const PRICE = {
+  t4ali:  {name:"阿里云 T4",   hourly:3.55, spot:1.42, monthly:1681, yearly:16141.8},
+  t4tx:   {name:"腾讯云 T4",   hourly:5.21, spot:1.47, monthly:502,  yearly:4980},
+  a10ali: {name:"阿里云 A10",  hourly:10.18,spot:4.07, monthly:3204, yearly:34800},
+  a10tx:  {name:"腾讯云 A10",  hourly:10.8, spot:null, monthly:1028, yearly:11800}
+};
+const fmt = n => n.toLocaleString("zh-CN",{maximumFractionDigits:0});
+function calc(){
+  const p = PRICE[document.getElementById("gpu").value];
+  const h = Math.max(1,+document.getElementById("hours").value||0);
+  const m = Math.max(1,+document.getElementById("months").value||0);
+  const rows = [
+    {name:"按量付费", unit:p.hourly+" 元/时", month:p.hourly*h, note:"随开随停，适合调试"},
+    p.spot ? {name:"抢占式实例", unit:p.spot+" 元/时", month:p.spot*h, note:"可能被回收，需断点续跑"} : null,
+    {name:"包月（活动价）", unit:p.monthly+" 元/月", month:p.monthly, note:"长期常驻更省"},
+    {name:"包年折算", unit:p.yearly+" 元/年", month:p.yearly/12, note:"需连续使用一年才划算"}
+  ].filter(Boolean);
+  const min = Math.min(...rows.map(r=>r.month));
+  document.getElementById("calcBody").innerHTML = rows.map(r=>
+    `<tr><td>${r.name}${r.month===min?' <span class="best">← 最省</span>':""}<br><span style="color:var(--sub);font-size:12px">${r.note}</span></td>
+     <td>${r.unit}</td><td>${fmt(r.month)}</td><td>${fmt(r.month*m)}</td></tr>`).join("");
+  const best = rows.find(r=>r.month===min);
+  document.getElementById("verdict").innerHTML =
+    `按每月 <b>${h}</b> 小时、共 <b>${m}</b> 个月计算，<b>${p.name}</b> 最省的是「${best.name}」，全程约 <b>${fmt(best.month*m)} 元</b>。` +
+    (h < 200 ? " 每月不足 200 小时，不建议包年。" : " 使用强度较高，可比较包年与包月的差价。") +
+    " 另请按实例价的 15% 预留云盘、带宽与快照费用。";
+}
+["gpu","hours","months"].forEach(id=>document.getElementById(id).addEventListener("input",calc));
+calc();
+</script>
+</body>
+</html>
