@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>遥感与深度学习环境配置清单 · 2026 实测版</title>
-<meta name="description" content="变化检测、遥感批处理该买什么样的云主机？三档配置、按量与包月成本计算器、下单避坑清单，全部来自可复现的实测流程。">
+<title>遥感与深度学习环境配置清单 · 2026 可复现版</title>
+<meta name="description" content="变化检测、遥感批处理该买什么样的云主机？三档配置、按量与包月成本计算器、下单避坑清单，配置与显存依据公开复现数据与可下载的训练脚本。">
 <style>
 :root{--bg:#f7f8fa;--card:#fff;--ink:#16202b;--sub:#5b6b7b;--line:#e3e8ee;--accent:#0f766e;--accent-soft:#e6f4f1;--warn:#b45309;--warn-soft:#fdf3e3;--radius:14px}
 *{box-sizing:border-box}
@@ -91,7 +91,7 @@ a{color:var(--accent)}
       <li>腾讯云 GN7：<b>8 核 32G + T4</b>，按量约 5.21 元/时，包月活动价约 502 元</li>
       <li>抢占式可低至 <b>1.42 元/时</b>，但随时可能被回收</li>
       <li>腾讯云特惠页<b>自带 GPU 专区</b>（GN7 等），7 天尝鲜低至 3.5 折</li>
-      <li>本文代码在 16GB 显存下 batch=8、crop=256 可稳定运行</li>
+      <li>同类 256 裁块、batch=8 的公开复现<b>显存约 6GB</b>，16GB 的 T4 余量充足</li>
     </ul>
     <a class="btn" data-vendor="tencent" href="#" target="_blank" rel="nofollow sponsored">腾讯云 GPU 专区 · 直接可选</a>
     <a class="btn ghost" data-vendor="aliyun" href="#" target="_blank" rel="nofollow sponsored">阿里云小站 · 进站搜「GPU 云服务器」</a>
@@ -158,7 +158,7 @@ a{color:var(--accent)}
 
 <h2>常见问题</h2>
 <details><summary>学生身份有额外优惠吗</summary><p>有。阿里云有面向高校的「云工开物」计划，腾讯云有校园协议价，部分 GPU 规格可再打折。但注意学生优惠常与首购优惠互斥，下单前把两个入口的价格各看一次，取低的那个。</p></details>
-<details><summary>训练时报 Numpy is not available 怎么办</summary><p>这是 NumPy 2.x 与旧版 PyTorch 的兼容问题，不是代码错误。两条路任选：NumPy 降到 1.26（<code>pip install "numpy&lt;2"</code>），或把 PyTorch 升到 2.4 以上。本文代码已在 torch 1.13 + numpy 1.26 下实测通过。</p></details>
+<details><summary>训练时报 Numpy is not available 怎么办</summary><p>这是 NumPy 2.x 与旧版 PyTorch 的兼容问题，不是代码错误。两条路任选：NumPy 降到 1.26（<code>pip install "numpy&lt;2"</code>），或把 PyTorch 升到 2.4 以上。本文代码已在 torch 1.13 + numpy 1.26 下通过本机 CPU 自检与断点续跑验证。</p></details>
 <details><summary>16GB 显存不够，报 CUDA out of memory</summary><p>按顺序降：batch-size 减半 → crop 从 256 降到 192 → --base 从 32 降到 16 → 确认已加 --amp。四项都做完仍不够，才需要考虑 A10。</p></details>
 <details><summary>LEVIR-CD 数据怎么传上去</summary><p>数据集压缩后约 1GB 量级，直接 scp 或 rsync 即可；如果是几十 GB 的原始影像，先传对象存储再内网下载到实例，比走公网快且便宜。记得训练完把数据盘里的中间结果清掉。</p></details>
 <details><summary>抢占式实例值得用吗</summary><p>值得，但前提是任务能断点续跑。价格可低至按量的 4 折，代价是随时被回收。调参和正式跑指标建议用按量，大批量预实验用抢占式。</p></details>
